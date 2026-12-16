@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Night Train Window — Spot the Difference</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#10131f;color:#f4ead5}
+  #wrap{max-width:1280px;margin:0 auto;padding:14px 18px 18px}
+  header{display:flex;align-items:center;gap:18px;justify-content:space-between}
+  h1{font-size:34px;margin:0;letter-spacing:.5px} h1 span{color:#f2b84b}
+  .sub{font-family:system-ui,sans-serif;color:#c9c2ae;font-size:14px;margin-top:3px}
+  #hud{display:flex;gap:10px;font-family:system-ui,sans-serif}
+  .stat{background:#1d2236;border:1px solid #39405f;border-radius:12px;padding:8px 14px;text-align:center;min-width:92px}
+  .stat b{display:block;font-size:24px;color:#ffd97a} .stat i{font-style:normal;font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:#aeb6cf}
+  #tabs{display:flex;gap:8px;margin:12px 0;font-family:system-ui,sans-serif}
+  button{font-family:system-ui,sans-serif;border:1px solid #4a5278;background:#232947;color:#f4ead5;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:14px}
+  button:hover{background:#303862} button.on{background:#f2b84b;color:#221a08;border-color:#f2b84b;font-weight:700}
+  button:disabled{opacity:.45;cursor:default}
+  #stage{position:relative;display:flex;gap:16px;justify-content:center}
+  .panel{background:#0b0e18;padding:8px;border-radius:18px;border:2px solid #39405f;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .panel:focus{outline:3px solid #f2b84b;outline-offset:2px}
+  canvas{display:block;border-radius:12px;cursor:crosshair}
+  #bar{display:flex;align-items:center;gap:10px;margin-top:12px;font-family:system-ui,sans-serif}
+  #msg{flex:1;font-size:16px;color:#ffe9b8} #dots{letter-spacing:4px;color:#f2b84b;font-size:18px}
+  #overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,10,20,.55);border-radius:18px;z-index:5}
+  #card{background:#1d2236;border:2px solid #f2b84b;border-radius:20px;padding:30px 44px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+  #card h2{margin:0 0 8px;font-size:36px;color:#ffd97a} #card p{font-family:system-ui,sans-serif;color:#e8dfc8;line-height:1.55}
+  .keys{font-family:system-ui,sans-serif;color:#8f97b5;font-size:12.5px;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <div><h1>The Night Train <span>Window</span></h1>
+    <div class="sub">Five stops, two windows, one quietly changing world. Click a difference in either picture.</div></div>
+    <div id="hud">
+      <div class="stat"><b id="remain">9</b><i>still hiding</i></div>
+      <div class="stat"><b id="found">0 / 9</b><i>found</i></div>
+      <div class="stat"><b id="time">0:00</b><i>time</i></div>
+      <div class="stat"><b id="score">0</b><i>score</i></div>
+    </div>
+  </header>
+  <div id="tabs"></div>
+  <div id="stage">
+    <div class="panel" id="panelA" tabindex="0"><canvas id="cvA" width="596" height="448"></canvas></div>
+    <div class="panel" id="panelB" tabindex="0"><canvas id="cvB" width="596" height="448"></canvas></div>
+    <div id="overlay"><div id="card"><h2 id="ovTitle"></h2><p id="ovText"></p><button id="ovBtn"></button></div></div>
+  </div>
+  <div id="bar">
+    <div id="msg">The conductor swears nothing changed. Prove her wrong.</div>
+    <div id="dots"></div>
+    <button id="hintBtn">Hint (3)</button>
+    <button id="pauseBtn">Pause</button>
+    <button id="restartBtn">Restart stop</button>
+  </div>
+  <div class="keys">Mouse: click either window &nbsp;·&nbsp; Keyboard: arrow keys move the brass ring, Enter marks, H = hint, P = pause &nbsp;·&nbsp; A wrong click costs 25 points and 5 seconds. Quick finds build a combo.</div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
